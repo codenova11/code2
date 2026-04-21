@@ -1,0 +1,245 @@
+@charset "UTF-8";
+
+/* Global Reset & Box Sizing */
+* {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  box-sizing: border-box;
+}
+
+*:after,
+*:before {
+  box-sizing: border-box;
+}
+
+/* Base Typography */
+html {
+  font-size: 100%;
+}
+
+body {
+  font-family: "Open Sans", sans-serif;
+  color: #333;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: #f0f2f5;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+/* Links */
+a {
+  outline: none;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+a:hover {
+  outline: none;
+  text-decoration: none;
+}
+
+/* Focus Styles */
+a:focus-visible {
+  outline: 2px dashed #06a7e1 !important;
+  outline-offset: 1px !important;
+}
+
+*:focus-visible {
+  outline-offset: 1px !important;
+  outline: 2px dashed #06a7e1 !important;
+}
+
+a:not([href]):not([tabindex]):focus-visible {
+  outline: 2px dashed #06a7e1 !important;
+  outline-offset: 1px !important;
+}
+
+*:focus:not(:focus-visible) {
+  outline: none !important;
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+  border: 0;
+  display: block;
+}
+
+/* Forms */
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  border: none;
+  cursor: pointer;
+}
+
+textarea {
+  resize: none;
+  outline: none;
+  font-family: inherit;
+}
+
+/* Layout Containers */
+.container {
+  max-width: 1170px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+/* Header */
+.page-header {
+  background: #0d6efd;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.nav-link {
+  color: #fff !important;
+  margin-left: 15px;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+/* Add spacing below fixed header */
+.page-content {
+  padding-top: 90px;
+  padding-bottom: 40px;
+}
+
+/* TASKS GRID — 2x2 card layout */
+.tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* TASK CARD */
+.task-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.task-card:hover {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Card wide — spans full width */
+.task-card-wide {
+  grid-column: 1 / -1;
+}
+
+/* Card Head — colored header strip */
+.card-head {
+  background: #0d6efd;
+  padding: 16px 24px;
+}
+
+.card-head h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Card Body */
+.card-body-custom {
+  padding: 24px;
+}
+
+/*FORM ELEMENTS */
+.form-check {
+  margin-bottom: 10px;
+}
+
+.form-check label {
+  margin-left: 6px;
+  cursor: pointer;
+}
+
+select.form-control {
+  border-radius: 8px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  transition: 0.3s;
+}
+
+select.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+}
+
+/* Button */
+.btn-primary {
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-weight: 500;
+}
+
+/* Output Text */
+.output-text {
+  font-weight: 500;
+  margin-top: 12px;
+  color: #333;
+}
+
+/* ===================================
+   TABLE
+   =================================== */
+.card-body-custom .table {
+  margin-bottom: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table thead {
+  background: #0d6efd;
+  color: #fff;
+}
+
+.btn-danger {
+  border-radius: 6px;
+}
+
+/* ===================================
+   FOOTER
+   =================================== */
+footer {
+  margin-top: 0;
+  font-size: 14px;
+}
+
+/* ===================================
+   RESPONSIVE
+   =================================== */
+@media (max-width: 768px) {
+  .tasks-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .task-card-wide {
+    grid-column: auto;
+  }
+
+  .card-body-custom {
+    padding: 18px;
+  }
+}

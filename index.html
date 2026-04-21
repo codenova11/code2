@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <!-- Meta & Title -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Assignment 2</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <meta name="keywords" content="">
+    <!-- Favicon & Fonts -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+      rel="stylesheet">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/animate.css">
+    <link rel="stylesheet" href="assets/css/fontawesome-7.1.0.css">
+    <link rel="stylesheet" href="assets/css/master.css">
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <!-- Header Section -->
+      <header class="page-header fixed-top">
+        <!-- Top Navigation -->
+        <nav class="navbar navbar-expand-sm">
+          <div class="container">
+            <!-- Logo -->
+            <a href="#" class="navbar-brand">Assignment 2</a>
+            <!-- Mobile menue Toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- Navigation Link -->
+            <div class="collapse navbar-collapse" id="mynavbar">
+              <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                  <a href="#task1" class="nav-link">Task 1</a>
+                </li>
+                <li class="nav-item">
+                  <a href="#task2" class="nav-link">Task 2</a>
+                </li>
+                <li class="nav-item">
+                  <a href="#task3" class="nav-link">Task 3</a>
+                </li>
+                <li class="nav-item">
+                  <a href="#task4" class="nav-link">Task 4</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <!-- Page Content -->
+      <main class="page-content">
+        <div class="container">
+          <div class="tasks-grid">
+
+            <!-- Task 1 -->
+            <div class="task-card" id="task1">
+              <div class="card-head">
+                <h3>Date Format</h3>
+              </div>
+              <div class="card-body-custom">
+                <!-- mm-dd-yyyy -->
+                <div class="form-check">
+                  <input type="radio" name="date_format" id="fmt1" value="mm-dd-yyyy" onclick="displaydate()">
+                  <label for="fmt1">mm-dd-yyyy</label>
+                </div>
+                <!-- mm/dd/yyyy -->
+                <div class="form-check">
+                  <input type="radio" name="date_format" id="fmt2" value="mm/dd/yyyy" onclick="displaydate()">
+                  <label for="fmt2">mm/dd/yyyy</label>
+                </div>
+                <!-- dd-mm-yyyy -->
+                <div class="form-check">
+                  <input type="radio" name="date_format" id="fmt3" value="dd-mm-yyyy" onclick="displaydate()">
+                  <label for="fmt3">dd-mm-yyyy</label>
+                </div>
+                <!-- dd/mm/yyyy -->
+                <div class="form-check">
+                  <input type="radio" name="date_format" id="fmt4" value="dd/mm/yyyy" onclick="displaydate()">
+                  <label for="fmt4">dd/mm/yyyy</label>
+                </div>
+                <p id="date-output" class="output-text"></p>
+              </div>
+            </div>
+
+            <!-- Task 2 -->
+            <div class="task-card" id="task2">
+              <div class="card-head">
+                <h3>Select Country & City</h3>
+              </div>
+              <div class="card-body-custom">
+                <select id="country" class="form-control mb-3" onchange="showCities()">
+                  <option value="">-- Select Country --</option>
+                  <option value="india">India</option>
+                  <option value="usa">USA</option>
+                  <option value="uk">UK</option>
+                </select>
+                <select id="city" class="form-control mb-3" onchange="displayCity()">
+                  <option value="">-- Select City --</option>
+                </select>
+                <p id="city-output" class="output-text"></p>
+              </div>
+            </div>
+
+            <!-- Task 3 -->
+            <div class="task-card" id="task3">
+              <div class="card-head">
+                <h3>Color Selection</h3>
+              </div>
+              <div class="card-body-custom">
+                <div class="form-check">
+                  <input type="checkbox" class="color-checkbox" id="clr1" value="Red">
+                  <label for="clr1">Red</label>
+                </div>
+                <div class="form-check">
+                  <input type="checkbox" class="color-checkbox" id="clr2" value="Blue">
+                  <label for="clr2">Blue</label>
+                </div>
+                <div class="form-check">
+                  <input type="checkbox" class="color-checkbox" id="clr3" value="Green">
+                  <label for="clr3">Green</label>
+                </div>
+                <div class="form-check">
+                  <input type="checkbox" class="color-checkbox" id="clr4" value="Yellow">
+                  <label for="clr4">Yellow</label>
+                </div>
+                <button class="btn btn-primary mt-3" onclick="countcolors()">Count</button>
+                <p id="color-output" class="output-text"></p>
+              </div>
+            </div>
+
+            <!-- Task 4 -->
+            <div class="task-card task-card-wide" id="task4">
+              <div class="card-head">
+                <h3>States & Capitals</h3>
+              </div>
+              <div class="card-body-custom">
+                <table class="table table-bordered text-center">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>State</th>
+                      <th>Capital</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Maharashtra</td>
+                      <td>Mumbai</td>
+                      <td><button class="btn btn-danger btn-sm" onclick="deleterow(this)">Delete</button></td>
+                    </tr>
+                    <tr>
+                      <td>Bihar</td>
+                      <td>Patna</td>
+                      <td><button class="btn btn-danger btn-sm" onclick="deleterow(this)">Delete</button></td>
+                    </tr>
+                    <tr>
+                      <td>Gujarat</td>
+                      <td>Gandhinagar</td>
+                      <td><button class="btn btn-danger btn-sm" onclick="deleterow(this)">Delete</button></td>
+                    </tr>
+                    <tr>
+                      <td>Rajasthan</td>
+                      <td>Jaipur</td>
+                      <td><button class="btn btn-danger btn-sm" onclick="deleterow(this)">Delete</button></td>
+                    </tr>
+                    <tr>
+                      <td>Punjab</td>
+                      <td>Chandigarh</td>
+                      <td><button class="btn btn-danger btn-sm" onclick="deleterow(this)">Delete</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="text-center py-3 bg-dark text-white">
+        <p>2026 All Rights Reserved</p>
+      </footer>
+    </div>
+    <script src="assets/js/assignment2.js"></script>
+    <script src="assets/js/jquery-3.7.1.slim.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/aos.js"></script>
+    <script src="assets/js/custom.js"></script>
+  </body>
+</html>
